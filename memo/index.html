@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko" data-fs="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="문달의 현실밥상 메모장 레시피 295개(요리 196 · 식재료 99)를 폴더와 검색으로 찾아보고, 정리본을 메모장에 그대로 복사하는 개인 레시피 노트.">
+<title>메모 레시피 · 문달의 현실밥상</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<!-- ===================== 목록 화면 ===================== -->
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <div class="brandrow">
+      <a class="brand" href="#" aria-label="메모 레시피 처음으로">
+        <span class="mark" aria-hidden="true">문</span>
+        <span class="brand-txt">
+          <span class="bname">메모 레시피</span>
+          <span class="bsub">문달의 현실밥상 · 메모장 정리본 295</span>
+        </span>
+      </a>
+      <button class="font-btn" id="fontBtn" type="button" aria-label="글자 크기: 기본 (누르면 바뀜)" title="글자 크기: 기본">
+        가<span class="flab" id="fontLabel">기본</span>
+      </button>
+    </div>
+
+    <div class="search" role="search">
+      <svg class="sicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+      <input id="search" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="제목, 재료, 키워드, 폴더, 본문 검색" aria-label="레시피 검색">
+      <button class="sclear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="레시피 구분">
+      <button class="tab is-on" role="tab" id="tabAll" data-tab="all" aria-selected="true" type="button">전체 <b id="cntAll">295</b></button>
+      <button class="tab" role="tab" id="tabCook" data-tab="cook" aria-selected="false" type="button">요리 <b id="cntCook">196</b></button>
+      <button class="tab" role="tab" id="tabIng" data-tab="ing" aria-selected="false" type="button">식재료 <b id="cntIng">99</b></button>
+      <button class="tab tab-fav" role="tab" id="tabFav" data-tab="fav" aria-selected="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.8s-7.6-4.6-9.7-8.7C.6 8.5 2.4 4.6 6.2 4.2c2.2-.2 4.2.9 5.8 3 1.6-2.1 3.6-3.2 5.8-3 3.8.4 5.6 4.3 3.9 7.9-2.1 4.1-9.7 8.7-9.7 8.7z"></path></svg>
+        찜 <b id="favCount">0</b>
+      </button>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="폴더 필터"></div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="listView" class="view" aria-label="레시피 목록">
+    <div class="wrap list-wrap">
+      <div class="listbar">
+        <p class="count" id="resultCount" aria-live="polite">전체 <b>295</b>개</p>
+        <button class="reset-btn" id="resetBtn" type="button" hidden>필터 초기화</button>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+        <strong id="emptyTitle">찾는 레시피가 없어요</strong>
+        <p id="emptyText">다른 검색어를 입력하거나 필터를 풀어 보세요.</p>
+        <button class="btn-line" id="emptyReset" type="button">전체 레시피 보기</button>
+      </div>
+      <footer class="foot">
+        문달의 현실밥상 · 메모장에 정리한 레시피 295개 (요리 196 · 식재료 99)<br>
+        카드를 누르면 정리본을 메모장에 그대로 붙여넣을 수 있어요.
+      </footer>
+    </div>
+  </section>
+
+  <section id="detailView" class="view" aria-label="레시피 상세" hidden>
+    <div class="dbar" id="dbar">
+      <div class="wrap dbar-in">
+        <button class="dback" id="backBtn" type="button" aria-label="목록으로 돌아가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>목록</span>
+        </button>
+        <div class="dtitle" id="dTitleBar"></div>
+        <button class="font-btn" id="detailFontBtn" type="button" aria-label="글자 크기: 기본 (누르면 바뀜)" title="글자 크기: 기본">
+          가<span class="flab">기본</span>
+        </button>
+        <button class="heart" id="detailFavBtn" type="button" aria-label="찜하기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.8s-7.6-4.6-9.7-8.7C.6 8.5 2.4 4.6 6.2 4.2c2.2-.2 4.2.9 5.8 3 1.6-2.1 3.6-3.2 5.8-3 3.8.4 5.6 4.3 3.9 7.9-2.1 4.1-9.7 8.7-9.7 8.7z"></path></svg>
+        </button>
+        <button class="copy-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg>
+          <span>메모장 복사</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap dwrap">
+      <article class="article" id="article"></article>
+      <div class="dbottom">
+        <button class="copy-btn copy-big" id="copyBtnBottom" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"></rect><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"></path></svg>
+          <span>메모장 복사</span>
+        </button>
+        <button class="back-big" id="backBottom" type="button">← 목록으로 돌아가기</button>
+        <p class="dnote">메모장에 붙여넣으면 정리한 그대로 들어가요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:24px 0">이 페이지는 자바스크립트를 켜야 레시피를 볼 수 있어요.</div>
+</noscript>
+</body>
+</html>

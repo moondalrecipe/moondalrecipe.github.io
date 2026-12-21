@@ -227,12 +227,20 @@ main.wrap{padding-bottom:0;}
 @keyframes sheetIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
 .sheet-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding-bottom:calc(38px + env(safe-area-inset-bottom));}
-.sheet-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;
-  width:40px;height:40px;border-radius:50%;padding:0;border:1px solid var(--line);background:var(--heart-bg);
+.sheet-close{position:absolute;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:10;
+  width:44px;height:44px;border-radius:50%;padding:0;border:1px solid var(--line);background:var(--heart-bg);
   color:var(--ink);display:grid;place-items:center;cursor:pointer;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(20,15,10,.12);}
 .sheet-close svg{width:20px;height:20px;}
-@media (min-width:720px){.sheet-close{top:14px;right:14px;}}
+@media (min-width:720px){.sheet-close{top:12px;right:14px;}}
+.sheet-back{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:11;
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;height:44px;min-width:44px;padding:0 14px 0 10px;
+  border-radius:999px;border:1px solid var(--line);background:var(--heart-bg);color:var(--ink);
+  font:inherit;font-weight:800;font-size:14px;line-height:1;white-space:nowrap;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 2px 10px rgba(20,15,10,.12);}
+.sheet-back svg{width:19px;height:19px;flex:none;}
+.sheet-back:active{transform:scale(.97);}
+@media (min-width:720px){.sheet-back{top:12px;left:14px;}}
 
 .rp-photo{position:relative;margin:14px 16px 0;aspect-ratio:4/3;border-radius:16px;overflow:hidden;
   background:var(--bg-soft);}
@@ -772,6 +780,7 @@ main.wrap{padding-bottom:0;}
 </main>
 <div class="overlay" id="overlay" hidden>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="레시피 상세">
+    <button class="sheet-back" id="sheetBack" type="button" aria-label="뒤로가기 — 목록으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>목록</span></button>
     <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="sheet-scroll" id="sheetScroll">
 <article class="rp" id="rp-banchan-01" data-id="banchan-01" hidden><figure class="rp-photo"><img class="spr c1 r0" src="images/sheet-13.jpg" alt="스크램블 계란말이 완성 사진" loading="lazy" decoding="async"></figure><div class="rp-in"><div class="rp-tags"><span class="b-cat">밑반찬류</span><span class="b-grp">계란 · 두부</span></div><div class="rp-titlebar"><h2 class="rp-title" id="t-banchan-01">스크램블 계란말이</h2><button class="rp-fav" type="button" data-fav="banchan-01" data-name="스크램블 계란말이" aria-pressed="false" aria-label="스크램블 계란말이 찜하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.7c-.4 0-.8-.14-1.1-.38C9.3 19.1 3 14.2 3 8.9 3 5.65 5.5 3.4 8.5 3.4c1.5 0 2.9.62 3.5 1.66.6-1.04 2-1.66 3.5-1.66 3 0 5.5 2.25 5.5 5.5 0 5.3-6.3 10.2-7.9 11.42-.3.24-.7.38-1.1.38z"/></svg></button></div><p class="rp-full"><span class="lbl">원문 제목</span>스크램블 계란말이 레시피, 계란물 한번에 부어 쉽게 만드는법</p><p class="rp-kw"><span class="lbl">주요 재료</span>대란 7개 · 맛술 1T · 쯔유 1/2T</p><p class="rp-ings" aria-label="재료 분류"><span class="ing-tag is-main">계란</span></p><p class="rp-hint">재료와 단계를 탭하면 완료로 체크돼요.</p><section class="sec chkgrp"><div class="sec-h"><h3>재료 (약 3~4인분 · 밥숟가락 계량)</h3><span class="grp-n">0/6</span></div><ul class="clist"><li><button type="button" class="chk" data-k="ing_banchan-01_0" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">대란 7개 (작으면 8개)</span></button></li><li><button type="button" class="chk" data-k="ing_banchan-01_1" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">맛술 1T</span></button></li><li><button type="button" class="chk" data-k="ing_banchan-01_2" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">쯔유 1/2T (대체 : 참치액)</span></button></li><li><button type="button" class="chk" data-k="ing_banchan-01_3" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">식용유 2T</span></button></li><li><button type="button" class="chk" data-k="ing_banchan-01_4" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">케첩 적당량</span></button></li><li><button type="button" class="chk" data-k="ing_banchan-01_5" aria-pressed="false"><span class="tick" aria-hidden="true"></span><span class="chk-t">깨소금 적당량</span></button></li></ul></section><section class="sec chkgrp"><div class="sec-h"><h3>만드는 법</h3><span class="grp-n">0/7</span></div><ol class="slist"><li><button type="button" class="step" data-k="step_banchan-01_0" aria-pressed="false"><span class="step-no" aria-hidden="true">01</span><span class="step-t">계란물 준비 — 큰 볼에 대란 7개(작으면 8개)를 깨고, 가위로 노른자와 알끈을 끊어 골고루 섞는다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_1" aria-pressed="false"><span class="step-no" aria-hidden="true">02</span><span class="step-t">간하기 — 쯔유 1/2T와 맛술 1T를 넣고 골고루 섞는다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_2" aria-pressed="false"><span class="step-no" aria-hidden="true">03</span><span class="step-t">팬 예열 — 사각팬에 식용유 2T를 두르고 중불에서 예열한 뒤 계란물을 한 번에 붓는다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_3" aria-pressed="false"><span class="step-no" aria-hidden="true">04</span><span class="step-t">스크램블 — 중불~중약불에서 젓가락으로 천천히 살살 젓는다. 계란이 절반 정도 익으면 약불로 줄인다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_4" aria-pressed="false"><span class="step-no" aria-hidden="true">05</span><span class="step-t">말기 — 팬의 둥근 쪽에서 뒤집개를 계란 밑으로 넣어 꾹꾹 눌러 선을 만든 뒤 과감하게 접듯이 민다. 찢어져도 계속 말아 형태를 잡는다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_5" aria-pressed="false"><span class="step-no" aria-hidden="true">06</span><span class="step-t">모양 잡기 — 밀고 뒤집기를 반복하며 윗면과 측면을 눌러 단단하게 잡는다. 뒤집개로 꾸욱 눌렀을 때 계란물이 흘러나오지 않으면 속까지 익은 것이다.</span></button></li><li><button type="button" class="step" data-k="step_banchan-01_6" aria-pressed="false"><span class="step-no" aria-hidden="true">07</span><span class="step-t">식히기 · 마무리 — 채반에 올려 충분히 식힌 뒤(약 20분) 도톰하게 썰어 케첩을 펴 바르고 깨소금을 뿌린다.</span></button></li></ol></section><section class="tipbox"><h3 class="tip-h">문달의 팁<span class="tip-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.5 6.6 7 .5-5.4 4.5 1.7 6.8L12 17.5l-5.8 3.7 1.7-6.8L2.5 9.9l7-.5z"/></svg></span></h3><p class="tip-p">계란물을 한 번에 붓고, 계란이 절반만 익었을 때 말아 올려야 속이 촉촉해요. 중불~중약불을 유지하고 식용유를 과하게 넣지 마세요. 중간에 찢어져도 끝까지 말아 모양을 잡으면 되고, 김발이나 랩 없이 채반에서 충분히 식히면 모양이 안정돼요. 남은 계란말이는 밀폐 용기에 담아 냉장 2~3일, 전자레인지에 30초씩 나눠 데우거나 약불 팬에서 천천히 데워 드세요. 자세한 과정과 사진 비교는 아래 블로그에서 확인할 수 있어요.</p></section><div class="rp-foot"><a class="orig" href="https://blog.naver.com/goodreviews-/224525119301" target="_blank" rel="noopener"><span>블로그 원문 보기</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="rp-src">네이버 블로그 「문달의 현실밥상」 원문 글</p></div></div></article>
@@ -1012,6 +1021,7 @@ main.wrap{padding-bottom:0;}
   var overlay = $('#overlay');
   var sheetScroll = $('#sheetScroll');
   var sheetClose = $('#sheetClose');
+  var sheetBack = $('#sheetBack');
   var favCount = $('#favCount');
 
   var state = { tab: 'all', filter: 'all', query: '', ing: null };
@@ -1223,35 +1233,85 @@ main.wrap{padding-bottom:0;}
   }
 
   // -------- 상세 시트 --------
-  function writeHash(id){
-    try {
-      if (window.history && history.replaceState){
-        var base = location.pathname + location.search;
-        history.replaceState(null, '', id ? ('#r-' + id) : base);
-      }
-    } catch (e) {}
+  // 뒤로가기(안드로이드 시스템 뒤로가기 · 브라우저 뒤로 버튼)로 상세만 닫히도록
+  // 열 때 history.pushState로 엔트리를 쌓고, popstate에서 화면만 되돌린다.
+  var detailId = null;
+  var BASE_URL = location.pathname + location.search;
+  function histState(){ try { return window.history ? history.state : null; } catch (e) { return null; } }
+  function detailFromHash(){
+    var hm = /^#r-(.+)$/.exec(location.hash || '');
+    return (hm && doc.getElementById('rp-' + hm[1])) ? hm[1] : null;
   }
-  function openDetail(id, trigger){
+  function focusBack(){
+    var b = sheetBack || sheetClose;
+    if (!b) return;
+    try { b.focus({ preventScroll: true }); } catch (e) { try { b.focus(); } catch (e2) {} }
+  }
+  function showDetail(id, trigger){
     var panel = doc.getElementById('rp-' + id);
     if (!panel) return;
     panels.forEach(function(p){ p.hidden = (p !== panel); });
     overlay.hidden = false;
     doc.documentElement.classList.add('modal-open');
     if (sheetScroll) sheetScroll.scrollTop = 0;
-    lastTrigger = trigger || null;
-    writeHash(id);
-    try { sheetClose.focus({ preventScroll: true }); } catch (e) { try { sheetClose.focus(); } catch (e2) {} }
+    detailId = id;
+    if (trigger) lastTrigger = trigger;
+    focusBack();
   }
-  function closeDetail(){
+  function hideDetail(){
     if (!overlay || overlay.hidden) return;
     overlay.hidden = true;
+    detailId = null;
     doc.documentElement.classList.remove('modal-open');
-    writeHash(null);
     if (lastTrigger){ try { lastTrigger.focus({ preventScroll: true }); } catch (e) {} }
     lastTrigger = null;
     unlockScroll();
   }
+  function openDetail(id, trigger){
+    if (!doc.getElementById('rp-' + id)) return;
+    lastTrigger = trigger || null;
+    showDetail(id, null);
+    try {
+      if (window.history && history.pushState){
+        var hs = histState();
+        if (location.hash !== ('#r-' + id)){
+          history.pushState({ rp: id, rpPushed: true }, '', '#r-' + id);
+        } else if (!hs || hs.rp !== id){
+          // 같은 해시 주소로 바로 들어온 경우(딥링크) — 엔트리를 새로 쌓지 않는다.
+          history.replaceState({ rp: id, rpPushed: false }, '', '#r-' + id);
+        }
+      }
+    } catch (e) {}
+  }
+  function closeDetail(){
+    if (!overlay || overlay.hidden) return;
+    var hs = histState();
+    if (hs && hs.rpPushed && window.history && history.back){
+      // 목록에서 연 상세 — 히스토리를 되돌려 popstate에서 안전하게 닫는다.
+      try { history.back(); return; } catch (e) {}
+    }
+    hideDetail();
+    try { if (window.history && history.replaceState) history.replaceState(null, '', BASE_URL); } catch (e) {}
+  }
+  function syncFromHistory(){
+    try {
+      var id = detailFromHash();
+      if (id){
+        if (!overlay || overlay.hidden || detailId !== id) showDetail(id, null);
+      } else if (overlay && !overlay.hidden){
+        hideDetail();
+      }
+      if ((location.hash || '') === '#cmp'){
+        if (cmpOverlay && cmpOverlay.hidden) showCompare();
+      } else if (cmpOverlay && !cmpOverlay.hidden){
+        hideCompare();
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('popstate', syncFromHistory);
+  window.addEventListener('hashchange', syncFromHistory);
   if (sheetClose) sheetClose.addEventListener('click', closeDetail);
+  if (sheetBack) sheetBack.addEventListener('click', closeDetail);
 
   doc.addEventListener('click', function(ev){
     var t = ev.target;
@@ -1517,7 +1577,7 @@ main.wrap{padding-bottom:0;}
     if (cmpScroll) cmpScroll.scrollTop = 0;
   }
 
-  function openCompare(){
+  function showCompare(){
     if (!cmpOverlay) return;
     closePicker(true);
     var ok = cmpA && cmpB && doc.getElementById('rp-' + cmpA) && doc.getElementById('rp-' + cmpB);
@@ -1528,12 +1588,32 @@ main.wrap{padding-bottom:0;}
     if (cmpCloseBtn){ try { cmpCloseBtn.focus({ preventScroll: true }); } catch (e) { try { cmpCloseBtn.focus(); } catch (e2) {} } }
   }
 
-  function closeCompare(){
+  function hideCompare(){
     if (!cmpOverlay || cmpOverlay.hidden) return;
     cmpOverlay.hidden = true;
     closePicker(true);
     unlockScroll();
     if (cmpOpenBtn){ try { cmpOpenBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  function openCompare(){
+    if (!cmpOverlay) return;
+    showCompare();
+    try {
+      if (window.history && history.pushState && (location.hash || '') !== '#cmp'){
+        history.pushState({ cmp: true, cmpPushed: true }, '', '#cmp');
+      }
+    } catch (e) {}
+  }
+
+  function closeCompare(){
+    if (!cmpOverlay || cmpOverlay.hidden) return;
+    var hs = histState();
+    if (hs && hs.cmpPushed && window.history && history.back){
+      try { history.back(); return; } catch (e) {}
+    }
+    hideCompare();
+    try { if (window.history && history.replaceState) history.replaceState(null, '', BASE_URL); } catch (e) {}
   }
 
   function buildOptions(q){
@@ -1604,23 +1684,19 @@ main.wrap{padding-bottom:0;}
   // -------- 첫 상태 --------
   applyFilter();
 
-  // 해시로 열기 (#r-main-01)
+  // 해시로 열기 (#r-main-01 · #cmp) — 딥링크로 바로 들어온 경우 엔트리를 새로 쌓지 않는다.
   try {
-    var m = /^#r-(.+)$/.exec(location.hash || '');
-    if (m && doc.getElementById('rp-' + m[1])) openDetail(m[1], null);
-  } catch (e) {}
-  window.addEventListener('hashchange', function(){
-    try {
-      var hm = /^#r-(.+)$/.exec(location.hash || '');
-      if (hm && doc.getElementById('rp-' + hm[1])){
-        if (overlay.hidden) openDetail(hm[1], null);
-      } else if (overlay && !overlay.hidden){
-        overlay.hidden = true;
-        doc.documentElement.classList.remove('modal-open');
-        lastTrigger = null;
+    if ((location.hash || '') === '#cmp'){
+      showCompare();
+      try { if (window.history && history.replaceState) history.replaceState({ cmp: true, cmpPushed: false }, '', '#cmp'); } catch (e2) {}
+    } else {
+      var m = /^#r-(.+)$/.exec(location.hash || '');
+      if (m && doc.getElementById('rp-' + m[1])){
+        showDetail(m[1], null);
+        try { if (window.history && history.replaceState) history.replaceState({ rp: m[1], rpPushed: false }, '', '#r-' + m[1]); } catch (e2) {}
       }
-    } catch (e) {}
-  });
+    }
+  } catch (e) {}
 })();
 
 </script>

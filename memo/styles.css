@@ -338,14 +338,15 @@ body[data-view="detail"] .top{ display: none; }
 }
 .dbar-in{ display: flex; align-items: center; gap: 6px; height: 56px; }
 .dback{
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-  height: 38px; padding: 0 10px 0 8px; border-radius: 11px;
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  height: 44px; min-width: 44px; padding: 0 12px 0 10px; border-radius: 12px;
   border: 1px solid var(--line); background: var(--elev); color: var(--ink-2);
   font-weight: 800; font-size: 13px; white-space: nowrap;
   box-shadow: var(--shadow-sm);
 }
-.dback svg{ width: 17px; height: 17px; }
+.dback svg{ width: 18px; height: 18px; flex: none; }
 .dback:hover{ border-color: var(--line-strong); background: var(--soft); }
+.dback:active{ transform: scale(.97); }
 .dtitle{
   flex: 1 1 auto; min-width: 0;
   font-weight: 700; font-size: 13.5px; color: var(--ink-2);
@@ -549,8 +550,8 @@ pre.tbl:focus-visible{ outline-offset: -2px; }
   .tab{ padding: 0 10px; font-size: calc(13px * var(--scale)); }
   .tab b{ padding: 2px 5px; }
   .dbar-in{ gap: 5px; height: 54px; }
-  .dback{ padding: 0 8px 0 6px; }
-  .dback span{ display: none; }
+  .dback{ padding: 0 10px 0 8px; }
+  .dback span{ display: inline; }
   .copy-btn{ padding: 0 11px; }
   .article{ border-radius: 16px; }
   .dwrap{ padding-top: 12px; }

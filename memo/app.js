@@ -610,6 +610,7 @@
   function openDetail(id) {
     var it = BY_ID.get(String(id));
     if (!it) { showList({ top: true }); return; }
+    if (detailId === it.id && !detailEl.hidden) return;
     if (!listEl.hidden) {
       lastListScroll = window.scrollY || 0;
       cameFromList = booted;
@@ -669,7 +670,7 @@
   function route() {
     var m = /^#item-(\d+)$/.exec(location.hash || '');
     if (m && BY_ID.has(m[1])) openDetail(Number(m[1]));
-    else showList();
+    else if (!detailEl.hidden || !booted) showList();
   }
 
   function goBack() {
@@ -680,6 +681,10 @@
       showList({ top: true });
     }
   }
+
+  // 안드로이드 시스템 뒤로가기 · 브라우저 뒤로 버튼: 해시 히스토리를 되돌리면
+  // popstate/hashchange가 route()를 불러 목록으로 복귀한다(검색·필터·스크롤 유지).
+  window.addEventListener('popstate', route);
 
   /* ---------- 이벤트 ---------- */
   searchEl.addEventListener('input', function () {

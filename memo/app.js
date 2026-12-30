@@ -12,7 +12,9 @@
   var FS_KEY = 'moondal_memo_fontsize_v1';
   var FS_ORDER = ['md', 'lg', 'sm'];
   var FS_LABEL = { sm: '작게', md: '기본', lg: '크게' };
-  var TAB_LABEL = { all: '전체', cook: '요리', ing: '식재료', fav: '찜' };
+  var TAB_LABEL = { all: '전체', cook: '요리', ing: '식재료', leftover: '남은음식재활용', fav: '찜' };
+  var TYPE_CLASS = { '요리': 't-cook', '식재료': 't-ing', '남은음식재활용': 't-left' };
+  function typeClass(t) { return TYPE_CLASS[t] || 't-ing'; }
 
   var HEART_PATH = 'M12 20.8s-7.6-4.6-9.7-8.7C.6 8.5 2.4 4.6 6.2 4.2c2.2-.2 4.2.9 5.8 3 1.6-2.1 3.6-3.2 5.8-3 3.8.4 5.6 4.3 3.9 7.9-2.1 4.1-9.7 8.7-9.7 8.7z';
   var HEART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="' + HEART_PATH + '"></path></svg>';
@@ -28,7 +30,7 @@
   var chipsEl = $('chips'), tabsEl = document.querySelector('.tabs');
   var fontBtn = $('fontBtn'), fontLabel = $('fontLabel'), detailFontBtn = $('detailFontBtn');
   var favCountEl = $('favCount');
-  var cntAllEl = $('cntAll'), cntCookEl = $('cntCook'), cntIngEl = $('cntIng');
+  var cntAllEl = $('cntAll'), cntCookEl = $('cntCook'), cntIngEl = $('cntIng'), cntLeftoverEl = $('cntLeftover');
   var articleEl = $('article'), dTitleBar = $('dTitleBar'), dbar = $('dbar');
   var backBtn = $('backBtn'), backBottom = $('backBottom');
   var detailFavBtn = $('detailFavBtn');
@@ -140,11 +142,13 @@
     var c = DATA.meta.counts;
     if (tab === 'cook') return c.cook;
     if (tab === 'ing') return c.ingredient;
+    if (tab === 'leftover') return c.leftover;
     return c.total;
   }
   function tabType(tab) {
     if (tab === 'cook') return '요리';
     if (tab === 'ing') return '식재료';
+    if (tab === 'leftover') return '남은음식재활용';
     return null;
   }
   function foldersForTab(tab) {
@@ -157,6 +161,7 @@
     var arr = ITEMS.filter(function (it) {
       if (tab === 'cook') return it.type === '요리';
       if (tab === 'ing') return it.type === '식재료';
+      if (tab === 'leftover') return it.type === '남은음식재활용';
       if (tab === 'fav') return state.favs.has(it.id);
       return true;
     });
@@ -205,7 +210,7 @@
     var meta = cleanServings(it.servings) || String(it.subtype || '').trim();
     var html = '<article class="card" data-id="' + it.id + '" data-type="' + escAttr(it.type) + '" data-folder="' + escAttr(it.folder) + '">';
     html += '<div class="chead">';
-    html += '<span class="type ' + (it.type === '요리' ? 't-cook' : 't-ing') + '">' + esc(it.type) + '</span>';
+    html += '<span class="type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>';
     if (it.img) html += '<span class="type t-img">사진</span>';
     html += '<button class="heart' + (fav ? ' is-on' : '') + '" type="button" data-fav="' + it.id + '" data-name="' + escAttr(it.title) + '" aria-label="' + (fav ? '찜 해제' : '찜하기') + ': ' + escAttr(it.title) + '" aria-pressed="' + (fav ? 'true' : 'false') + '">' + HEART_SVG + '</button>';
     html += '</div>';
@@ -486,7 +491,7 @@
   }
 
   function setTab(tab) {
-    if (tab !== 'all' && tab !== 'cook' && tab !== 'ing' && tab !== 'fav') return;
+    if (tab !== 'all' && tab !== 'cook' && tab !== 'ing' && tab !== 'leftover' && tab !== 'fav') return;
     state.tab = tab;
     if (tab === 'fav' || state.folder) {
       var ok = tab !== 'fav' && foldersForTab(tab).some(function (f) { return f.name === state.folder; });
@@ -621,7 +626,7 @@
     detailEl.hidden = false;
 
     var chips = [];
-    chips.push('<span class="type ' + (it.type === '요리' ? 't-cook' : 't-ing') + '">' + esc(it.type) + '</span>');
+    chips.push('<span class="type ' + typeClass(it.type) + '">' + esc(it.type) + '</span>');
     chips.push('<span class="mchip"><b>폴더</b>' + esc(it.folder) + '</span>');
     var serv = cleanServings(it.servings);
     if (serv) chips.push('<span class="mchip"><b>분량</b>' + esc(serv) + '</span>');
@@ -778,6 +783,7 @@
     cntAllEl.textContent = String(c.total);
     cntCookEl.textContent = String(c.cook);
     cntIngEl.textContent = String(c.ingredient);
+    if (cntLeftoverEl) cntLeftoverEl.textContent = String(c.leftover || 0);
 
     state.favs = loadFavs();
     applyFont(loadFs(), false);
